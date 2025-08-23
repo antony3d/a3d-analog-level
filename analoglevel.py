@@ -157,13 +157,18 @@ SAMPLE_RATE_MS = config_vars['SAMPLE_RATE_MS']
 DISPLAY_MODE = config_vars['DISPLAY_MODE']
 
 text_size = int(WINDOW_WIDTH / 2.8)
-if text_size >= 5 and text_size <= 8:
+print(f"tsize: {text_size}")
+if text_size >= 6 and text_size <= 7:
     grid_text_size = text_size - 1
 else:
-    text_size = 7
-    grid_text_size = 6
+    if text_size <=5:
+        text_size = 5
+        grid_text_size = 4
+    else:
+        text_size = 7
+        grid_text_size = 6
     
-#print(f"tsize: {text_size} | grid_text_size: {grid_text_size}")
+print(f"tsize: {text_size} | grid_text_size: {grid_text_size}")
 
 # Линейный режим, все шкалы будут отображаться по линейной зависимости   
 if len(sys.argv) > 1 and "-line" in sys.argv:
@@ -307,7 +312,7 @@ def draw_db_markers():
         y_pos = int(LEVEL_HIGH - (normalized_level * LEVEL_HIGH))
         
         # Рисуем серую линию
-        line_id = canvas.create_line(0, y_pos, WINDOW_WIDTH // 2, y_pos, fill=config_vars['grid_color'], width=1)
+        line_id = canvas.create_line(0, y_pos, WINDOW_WIDTH // 1.75, y_pos, fill=config_vars['grid_color'], width=1)
         marker_ids.append(line_id)
         
         # Рисуем подпись
@@ -366,17 +371,17 @@ def switch_line():
     global DISPLAY_MODE
     if DISPLAY_MODE == "log":
         DISPLAY_MODE = "linear"
-        winsound.PlaySound("a3danaloglevel_h.wav", winsound.SND_ASYNC)
+        winsound.PlaySound("data//a3danaloglevel_h.wav", winsound.SND_ASYNC)
     else:
         DISPLAY_MODE = "log"
-        winsound.PlaySound("a3danaloglevel_l.wav", winsound.SND_ASYNC)
+        winsound.PlaySound("data//a3danaloglevel_l.wav", winsound.SND_ASYNC)
     print(f"Switch mode to: {DISPLAY_MODE}")
     # Новое изменение: перерисовываем маркеры при смене режима
     draw_db_markers()
     
 # --- Загружаем и обрезаем изображение для кнопок ---
 try:
-    image_path = "up_down_sm03.png"
+    image_path = "data//up_down_sm03.png"
     if not os.path.exists(image_path):
         print("Warning: 'up_down_sm02.png' not found. Using placeholder images.")
         original_image = create_placeholder_image(WINDOW_WIDTH, WINDOW_HEIGHT - LEVEL_HIGH)
